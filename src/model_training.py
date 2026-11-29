@@ -38,12 +38,12 @@ y_test = test["ProdTaken"]
 # -----------------------------------
 
 categorical_columns = X_train.select_dtypes(
-    include="object"
+    exclude="number"
 ).columns
 
 
 numerical_columns = X_train.select_dtypes(
-    exclude="object"
+    include="number"
 ).columns
 
 
@@ -156,9 +156,13 @@ f1 = f1_score(
 )
 
 
-print("Best Parameters")
-print(grid.best_params_)
+print("All Tuned Parameter Combinations:")
+cv_results = pd.DataFrame(grid.cv_results_)[
+    ["params", "mean_test_score", "std_test_score", "rank_test_score"]
+].sort_values("rank_test_score")
+print(cv_results.to_string(index=False))
 
+print("\nBest Parameters :", grid.best_params_)
 print("Accuracy :", accuracy)
 print("Precision :", precision)
 print("Recall :", recall)
@@ -166,7 +170,7 @@ print("F1 Score :", f1)
 
 
 # -----------------------------------
-# Save Complete Pipeline
+# Save Complete Pipeline and Metrics
 # -----------------------------------
 
 os.makedirs(
@@ -180,5 +184,11 @@ joblib.dump(
     "model/best_model.pkl"
 )
 
+with open("model/metrics.txt", "w") as f:
+    f.write(f"Best Parameters : {grid.best_params_}\n")
+    f.write(f"Accuracy : {accuracy}\n")
+    f.write(f"Precision : {precision}\n")
+    f.write(f"Recall : {recall}\n")
+    f.write(f"F1 Score : {f1}\n")
 
 print("Complete pipeline saved successfully")

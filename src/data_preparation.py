@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 # Load Dataset
 # ---------------------------------------------------
 
-DATA_PATH = r'E:\Desktop\Visit-With-Us-MLOps\data\tourism.csv'
+DATA_PATH = os.path.join("data", "tourism.csv")
 
 df = pd.read_csv(DATA_PATH)
 
@@ -16,11 +16,7 @@ print("=" * 60)
 
 print(f"Original Dataset Shape : {df.shape}")
 # Remove unwanted columns created during CSV export
-df.drop(
-    columns=["Unnamed: 0"],
-    errors="ignore",
-    inplace=True
-)
+df = df.drop(columns=["Unnamed: 0"], errors="ignore")
 
 # ---------------------------------------------------
 # Remove Duplicate Rows
@@ -30,7 +26,7 @@ duplicates = df.duplicated().sum()
 
 print(f"\nDuplicate Rows Found : {duplicates}")
 
-df.drop_duplicates(inplace=True)
+df = df.drop_duplicates()
 
 # ---------------------------------------------------
 # Remove Unnecessary Columns
@@ -40,22 +36,22 @@ columns_to_remove = ["CustomerID"]
 
 for col in columns_to_remove:
     if col in df.columns:
-        df.drop(columns=col, inplace=True)
+        df = df.drop(columns=col)
         print(f"Removed Column : {col}")
 
 # ---------------------------------------------------
 # Handle Missing Values
 # ---------------------------------------------------
 
-numeric_columns = df.select_dtypes(include=["int64", "float64"]).columns
+numeric_columns = df.select_dtypes(include=["number"]).columns
 
-categorical_columns = df.select_dtypes(include=["object"]).columns
+categorical_columns = df.select_dtypes(exclude=["number"]).columns
 
 for col in numeric_columns:
-    df[col].fillna(df[col].median(), inplace=True)
+    df[col] = df[col].fillna(df[col].median())
 
 for col in categorical_columns:
-    df[col].fillna(df[col].mode()[0], inplace=True)
+    df[col] = df[col].fillna(df[col].mode()[0])
 
 print("\nMissing Values After Cleaning")
 

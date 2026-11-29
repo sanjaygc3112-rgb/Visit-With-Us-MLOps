@@ -1,9 +1,11 @@
+import os
+import sys
 import pandas as pd
 
 # --------------------------------------------------
 # Dataset Path
 # --------------------------------------------------
-DATA_PATH = r'E:\Desktop\Visit-With-Us-MLOps\data\tourism.csv'
+DATA_PATH = os.path.join("data", "tourism.csv")
 
 # --------------------------------------------------
 # Expected Columns
@@ -39,7 +41,7 @@ try:
     print("Dataset loaded successfully.\n")
 except FileNotFoundError:
     print(f"Dataset not found at: {DATA_PATH}")
-    exit()
+    sys.exit(1)
 
 # --------------------------------------------------
 # Validate Columns
