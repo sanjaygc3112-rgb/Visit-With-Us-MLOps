@@ -1,5 +1,5 @@
-Best Parameters : {'max_depth': None, 'min_samples_leaf': 1, 'min_samples_split': 2, 'n_estimators': 200}
-Accuracy : 0.8958837772397095
-Precision : 0.9010989010989011
-Recall : 0.5157232704402516
-F1 Score : 0.656
+Best Parameters : {'model__max_depth': None, 'model__min_samples_split': 2, 'model__n_estimators': 200}
+Accuracy : 0.910411622276029
+Precision : 0.9292929292929293
+Recall : 0.5786163522012578
+F1 Score : 0.7131782945736435

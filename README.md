@@ -284,7 +284,7 @@ streamlit run streamlit_app.py
 ## Step 1: Clone Repository
 
 ```bash
-git clone <GitHub Repository URL>
+git clone https://github.com/sanjaygc3112-rgb/Visit-With-Us-MLOps
 ```
 
 ## Step 2: Create Virtual Environment
